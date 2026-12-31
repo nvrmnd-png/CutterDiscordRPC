@@ -1,4 +1,5 @@
 #include "CutterState.h"
+#include "rz_analysis.h"
 
 #include "Config.h"
 
@@ -112,8 +113,9 @@ PresenceState CutterState::capture()
                     state.functionName = QString::fromUtf8(function->name);
                 }
             }
-            if (rz->analysis->fcns != nullptr) {
-                state.functionCount = static_cast<int>(rz_list_length(rz->analysis->fcns));
+            RzList *fcns = rz_analysis_function_list(rz->analysis);
+            if (fcns != nullptr) {
+                state.functionCount = static_cast<int>(rz_list_length(fcns));
             }
         }
 
